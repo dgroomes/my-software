@@ -134,6 +134,15 @@ General clean-ups, TODOs and things I wish to implement for this project:
   I can consider rewriting it Rust but I expect I will never need that performance. My prompt files will only ever be
   like a couple megabytes max, right?
    * DONE Incorporate deduplication into bundling code.
+* [ ] IN PROGRESS Explore the [Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview). I want to use this
+  tool, and I want to use it with some sane guardrails on. I'll try to confine it to a container and bindmount just my
+  project directory into it. This will reduce the average blast radius. Maybe I'll use the provided DevContainer but I'm
+  going to code in Intellij too so I don't really care to do that. How hard is it to just make my own?
+* [ ] Look into git work trees. In general, I really don't need that. But in some cases, the extra flexibility to have,
+  say, side-by-side branches on the filesystem is useful. Likewise now with Claude Code and trying to isolate it from
+  things, I'd rather be able to bind mount a Docker container (with Claude Code) onto just a tree so it isolates it from
+  the root `.git` stuff right? I could be wrong about the utility of work trees, but curious.
+* [ ] Parameterize models for `gemini-generate` command
 
 
 ## Finished Wish List Items

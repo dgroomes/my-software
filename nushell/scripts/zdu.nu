@@ -70,7 +70,11 @@ export def bundle [] {
     cd $DIR
     let prompt = open --raw PROMPT.md
     let fs_bundles = glob *.file-set.json | each { bundle file-set $in }
-    let bun = [$prompt ...$fs_bundles] | str join $"\n\n"
+    let bun = [
+        $prompt
+        ...$fs_bundles
+        "Finally, here is a refresher of the original request to keep you grounded on the task at hand:"
+        $prompt] | str join $"\n\n"
 
     $bun | save --force bundle.txt
 }
