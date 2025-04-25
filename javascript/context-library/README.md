@@ -1,21 +1,62 @@
-# mcp-context-library NOT YET IMPLEMENTED (AI slop/gold)
+# file-set-mcp
 
-An MCP server that provides quick access to reference files and directories from local git repositories.
+---
+**NOT YET IMPLEMENTED**
+
+This subproject was mostly drafted with AI and I generally like it. I think I'm going to switch gears to the
+foundational work of creating a library/CLI for this, which later can be wrapped by an MCP server.
+
+I want to lock-in the use-case of "pare down with exclude rules" and then "lock-on to specific files/paths". That's a
+useful duality and if I get it right then the implementation can be simpler than an overly generic include/exclude tool.
+Gotta be careful of overcomplicating it when at the end of the day I'm trying to express a countable number of files to 
+get into my context window. Trying to tame the complexity not enable new complexity.
+
+---
+
+An MCP server over curated "file sets" of useful information (code, docs, etc). 
 
 
 ## Overview
 
-The MCP Context Library server offers fast access to frequently referenced files and directories in your local git repositories. This tool is designed to solve the common problem of needing to reference specific files during development work, whether they're configuration examples, important documentation, or code snippets.
+My vision with this project is fluid but I basically need a vehicle to get local files into my AI context workflows
+quickly and easily. I frequently copy and concatenate swathes of code and documentation from local Git clones I have.
+That's the specific use case I'll focus on.
 
-The server maintains a curated list of "library entries" - paths to files or directories that you've found particularly useful. These entries are stored in a simple JSON file that grows over time as you add more references.
+A **file set** defines a **root path**, **include patterns**, and **exclude patterns**. It's expressed in JSON.
 
-When used with Claude in VS Code, this tool allows you to:
-- Browse your library entries directly in chat
-- Instantly fetch and view the contents of reference files
-- Access frequently used configuration examples and templates
-- Study important parts of codebases without switching contexts
+I'll usually start iterating on a file set with a "take everything and continuously exclude uninteresting things"
+strategy. Take Apache Kafka, for example. I'll define a file set that points to my local clone of Kafka. Kafka is huge,
+so I don't know exactly what I want at first, but I know I need to pare it down because it's way too huge for an LLM
+context window (millions of tokens). So, I'll start excluding files like `gradlew`, test files, etc. The file set
+definition might look like this:
 
-The goal is to reduce friction when referencing important files, helping you maintain focus during development tasks.
+```json5
+{
+   "root": "~/repos/opensource/kafka",
+   "exclude": [
+      "gradlew",
+      "*test*", 
+   ]
+}
+```
+
+When no `include` patterns exist, there is an implicit "include everything" rule. Eventually, I'll have clarified my
+view of the Kafka codebase down to the subprojects and files that I know I care about. Maybe it's the `core` and
+`connect` subprojects. I still care about the exclude patterns, but now I'll add some include patterns:
+
+```json5
+{
+   "root": "~/repos/opensource/kafka",
+   "include": [
+      "core",
+      "connect"
+   ],
+   "exclude": [
+      "gradlew",
+      "*test*", 
+   ]
+}
+```
 
 
 ## Instructions
