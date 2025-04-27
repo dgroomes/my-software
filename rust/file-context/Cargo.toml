@@ -1,0 +1,18 @@
+[package]
+name = "file-sets"
+version = "0.1.0"
+edition = "2021"
+description = "A tool for managing and bundling file sets based on include/exclude rules or exact lists, often for LLM context preparation."
+license = "MIT OR Apache-2.0" # Or your preferred license
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+glob = "0.3"
+walkdir = "2"
+thiserror = "1.0"
+
+[dev-dependencies]
+tempfile = "3"
+anyhow = "1.0" # For simpler error handling in tests
+pretty_assertions = "1.5" # For nicer diffs in tests

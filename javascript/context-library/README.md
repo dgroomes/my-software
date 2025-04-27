@@ -24,39 +24,7 @@ That's the specific use case I'll focus on.
 
 A **file set** defines a **root path**, **include patterns**, and **exclude patterns**. It's expressed in JSON.
 
-I'll usually start iterating on a file set with a "take everything and continuously exclude uninteresting things"
-strategy. Take Apache Kafka, for example. I'll define a file set that points to my local clone of Kafka. Kafka is huge,
-so I don't know exactly what I want at first, but I know I need to pare it down because it's way too huge for an LLM
-context window (millions of tokens). So, I'll start excluding files like `gradlew`, test files, etc. The file set
-definition might look like this:
 
-```json5
-{
-   "root": "~/repos/opensource/kafka",
-   "exclude": [
-      "gradlew",
-      "*test*", 
-   ]
-}
-```
-
-When no `include` patterns exist, there is an implicit "include everything" rule. Eventually, I'll have clarified my
-view of the Kafka codebase down to the subprojects and files that I know I care about. Maybe it's the `core` and
-`connect` subprojects. I still care about the exclude patterns, but now I'll add some include patterns:
-
-```json5
-{
-   "root": "~/repos/opensource/kafka",
-   "include": [
-      "core",
-      "connect"
-   ],
-   "exclude": [
-      "gradlew",
-      "*test*", 
-   ]
-}
-```
 
 
 ## Instructions
