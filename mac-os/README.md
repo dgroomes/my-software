@@ -411,3 +411,7 @@ to a working Nushell environment, but it's great enough.
     - ```nushell
       brew install cirruslabs/cli/tart
       ```
+    - Then, install Bash completion.
+    - ```nushell
+      tart --generate-completion-script | save -f ~/.local/share/bash-completion/completions/tart
+      ```

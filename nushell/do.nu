@@ -85,6 +85,12 @@ const config_registry = {
         install_success_msg: "Dev box lib file installed."
         upstream_success_msg: "Dev box lib file upstreamed."
     }
+    vm: {
+        filename: "scripts/vm.nu"
+        backup_success_msg: "VM lib file backed up."
+        install_success_msg: "VM lib file installed."
+        upstream_success_msg: "VM lib file upstreamed."
+    }
     work-trees: {
         filename: "scripts/work-trees.nu",
         backup_success_msg: "Git work trees lib file backed up."

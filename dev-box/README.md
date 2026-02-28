@@ -17,6 +17,11 @@ macOS is my development platform. I invest in understanding it, I configure it t
 This subproject is *not* trying to define a control plane for agentic development. It is solving a simpler problem: my own dev boxes. The idea is that an agentic control plane, running on the macOS host, makes use of these dev box VMs. The agent process stays on the host (where it has access to credentials, API keys, etc.) and sends commands into the VM over SSH. This is consistent with my [strategy on consolidating control][strategy]: the host remains the center of gravity.
 
 
+## Nested Virtualization
+
+Unfortunately, nested virtualization does not work for macOS guest VMs, only Linux guest VMs. See <https://github.com/cirruslabs/tart/discussions/701>. This is means I can't exercise any of my VM workflows in the macOS host and I can't really use Docker in the macOS host. That's a bummer. But this limitation aligns with my world view of minimizing the inception for the sake of enabling the big advantage: long horizon agentic tasks. If I can't have Docker, so be it. It would be really annoying to build and run, say Influx, Kafka, Spark, and such for macOS in the guest... but on the other hand, the agent can churn away and perhaps figure that out?  
+
+
 ## Instructions
 
 Follow these instructions to build a dev box image and create a VM instance from it.
@@ -69,7 +74,7 @@ General clean-ups, TODOs and things I wish to implement for this project:
 - [ ] Explore Tart's `--net-softnet` for stricter network isolation when needed.
 - [ ] Layer in my Nushell scripts and configuration into the VM image.
 - [ ] Smooth out auth. The manual steps need to be as compressed as possible
-- [ ] Nested virtualization. I indeed probably want Docker (colima?) inside the VM which means we'll need to run the nested Linux VM. This is clearly "hat on hat" and should only be pursued if I prove out the sane use-case first.  
+- [ ] IN PROGRESS `vm` commands in `vm.nu`. These wrap `tart` and use `--format json | from json` to turn the output into more structured data (native for Nushell)
 
 
 ## Reference
