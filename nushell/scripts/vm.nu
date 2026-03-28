@@ -1,5 +1,7 @@
-# The 'vm' module defines commands for working with virtual machines. This is mostly a thin wrapper over the excellent
-# Tart toolset and CLI (https://github.com/cirruslabs/tart).
+# The 'vm' module defines commands for working with virtual machines.
+
+# This is partly a thin wrapper over the excellent Tart toolset and CLI (https://github.com/cirruslabs/tart). It also
+# defines my own conventions for setting up SSH/directory connectivity between the host and guest.
 #
 # Cirrus (the maker of Tart) has really useful pre-made VM images. I'm still early in my understanding of them. I'm
 # grateful for the "just works" nature of them, and how they have a "guest agent" Go binary baked in that provides a
@@ -8,6 +10,9 @@
 #
 # Right now, I think ssh-ing with a ProxyCommand into "tart exec" is best because the .ssh/config entries (or VS Code
 # remote dev config) can be stable on the VM name instead of hardcoding to an IP address which is a moving target.
+
+use zdu.nu err
+use std/log
 
 # Get VM names but filter out the OCI ones because those are like "ghcr.io/cirruslabs/debian" and stuff. I just want to
 # see my images like "dev-box".
@@ -69,9 +74,10 @@ export def "vm list" [
 }
 
 # Run a local VM. This is a thin wrapper over "tart run" that exposes all of
-# Tart's options with tab completion. For the dev-box workflow, you typically
-# use the project-level "do start" instead, which calls "tart run" with
-# --no-graphics and --dir for directory sharing.
+# Tart's options with tab completion.
+#
+# Note: consider making an agent skill to update/audit this command in relation to the `tart run` command. For example,
+# when new options appear in `tart run`, we want to model them here.
 export def "vm run" [
     name: string@vm-startable-local-names
     --no-graphics
@@ -100,7 +106,7 @@ export def "vm run" [
     --no-keyboard
 ] {
     if $vnc and $vnc_experimental {
-        error make { msg: "--vnc and --vnc-experimental are mutually exclusive." }
+        err "--vnc and --vnc-experimental are mutually exclusive."
     }
 
     mut use_softnet = $net_softnet
@@ -114,7 +120,7 @@ export def "vm run" [
         $net_host
     ] | where { |it| $it } | length)
     if $network_mode_count > 1 {
-        error make { msg: "--net-bridged, --net-softnet and --net-host are mutually exclusive." }
+        err "--net-bridged, --net-softnet and --net-host are mutually exclusive."
     }
 
     mut args = [run $name]
@@ -213,19 +219,19 @@ export def "vm delete" [
     ...names: string@vm-startable-local-names
 ] {
     if ($names | is-empty) {
-        error make { msg: "At least one VM name is required." }
+         err "At least one VM name is required."
     }
 
     let running = vm-running-local-names
     let still_running = ($names | where { |name| $name in $running })
     if not ($still_running | is-empty) {
-        error make { msg: $"Refusing to delete running VMs: ($still_running | str join ', ')." }
+         err $"Refusing to delete running VMs: ($still_running | str join ', ')."
     }
 
     let known = vm-local-names
     let unknown = ($names | where { |name| not ($name in $known) })
     if not ($unknown | is-empty) {
-        error make { msg: $"Unknown local VM names: ($unknown | str join ', ')." }
+         err $"Unknown local VM names: ($unknown | str join ', ')."
     }
 
     ^tart delete ...$names
@@ -257,7 +263,7 @@ export def "vm exec" [
     ...command: string
 ] {
     if ($command | is-empty) {
-        error make { msg: "vm exec requires a command. Use 'vm shell' for an interactive shell." }
+        err "vm exec requires a command. Use 'vm shell' for an interactive shell."
     }
 
     mut args = [exec]
@@ -291,8 +297,9 @@ export def "vm shell" [
 # Extra SSH flags can be passed as trailing arguments, e.g. for port forwarding:
 #   vm ssh dev-box-2 -L 8080:localhost:8080
 #
-# Run "vm setup-ssh <name>" first to push your SSH key and write the
+# Run "vm configure-ssh <name>" first to push your SSH key and write the
 # ~/.ssh/config.d/ entry for VS Code Remote SSH.
+#
 export def "vm ssh" [
     name: string@vm-running-local-names
     --user(-u): string          # SSH user (default: admin)
@@ -327,7 +334,7 @@ export def "vm forward" [
     let guest_port = if $vm_port != null { $vm_port } else { $host_port }
 
     let forward = $"($host_port):localhost:($guest_port)"
-    print $"Forwarding localhost:($host_port) → ($name):($guest_port)"
+    log debug $"Forwarding localhost:($host_port) → ($name):($guest_port)"
 
     let args = [
         -N -L $forward
@@ -340,20 +347,20 @@ export def "vm forward" [
     ^ssh ...$args
 }
 
-# One-time SSH setup for a running VM. Does two things:
+# Configure SSH connectivity for a running Tart VM.
 #
-#   1. Guest side: pushes your SSH public key into the VM's authorized_keys so
-#      future connections are passwordless.
+# Expects the guest image to include the Tart guest agent, and to have the SSH server running.
 #
-#   2. Host side: writes a file to ~/.ssh/config.d/vm-<name> with the
-#      ProxyCommand and host key suppression settings. This makes "ssh <name>"
-#      and VS Code Remote SSH work with zero prompts.
+# Host side:
+#   - writes a VM-specific SSH config entry
+#   - ensures ~/.ssh/config includes ~/.ssh/config.d/*
 #
-# Uses SSH's Include directive (added to ~/.ssh/config if not present) so each
-# VM gets its own file — no fragile text manipulation of the main config.
-# Idempotent: overwrites the config.d file and appends the key (duplicates in
-# authorized_keys are harmless).
-export def "vm setup-ssh" [
+# Guest side:
+#   - appends your public key to authorized_keys
+#
+# This enables you to run "ssh <name>" on the host to easily connect to the VM.
+#
+export def "vm configure-ssh" [
     name: string@vm-running-local-names
     --user(-u): string          # Guest user (default: admin)
     --key: string               # Path to public key (default: ~/.ssh/id_ed25519.pub)
@@ -362,15 +369,18 @@ export def "vm setup-ssh" [
     let key_path = if $key != null { $key } else { "~/.ssh/id_ed25519.pub" | path expand }
 
     if not ($key_path | path exists) {
-        error make { msg: $"Public key not found: ($key_path)" }
+        err $"Public key not found: ($key_path)"
     }
 
     let pubkey = (open $key_path | str trim)
 
     let setup_script = $"mkdir -p /home/($ssh_user)/.ssh && chmod 700 /home/($ssh_user)/.ssh && echo '($pubkey)' >> /home/($ssh_user)/.ssh/authorized_keys && chmod 600 /home/($ssh_user)/.ssh/authorized_keys"
 
+    log debug $"Running setup script in VM '($name)'"
+    # I don't understand why sometimes this takes 5+ seconds. Is the guest still starting/booting? Or is there some
+    # other indeterminism?
     ^tart exec -i $name sh -c $setup_script
-    print $"SSH public key installed for '($ssh_user)' on VM '($name)'."
+    log debug $"SSH public key installed for '($ssh_user)' on VM '($name)'."
 
     let config_dir = "~/.ssh/config.d" | path expand
     mkdir $config_dir
@@ -394,5 +404,35 @@ export def "vm setup-ssh" [
         "    UserKnownHostsFile /dev/null"
     ] | save -f $host_file
 
-    print $"SSH config written to ($host_file). You can now use: ssh ($name)"
+    log debug $"SSH config written to ($host_file). Testing SSH connectivity..."
+
+    let test = (^ssh -o BatchMode=yes -o ConnectTimeout=5 $name true | complete)
+
+    if $test.exit_code != 0 {
+        error make {
+            msg: $"SSH connectivity test failed for VM '($name)'."
+            help: $"stderr: ($test.stderr)"
+        }
+    }
+
+    log debug $"SSH connectivity verified. You can now use: ssh ($name)"
+}
+
+export def "vm wait-for-ip" [name: string@vm-running-local-names, timeout: duration = 10sec] {
+    log debug $"Waiting for VM '($name)' to get an IP address..."
+    let expire_time = (date now) + $timeout
+
+    loop {
+        if (date now) > $expire_time {
+            err $"Timed out waiting for VM '($name)' to get an IP address."
+        }
+
+        log debug "Checking for IP address via 'tart ip'..."
+        let result = (do { ^tart ip $name } | complete)
+        if $result.exit_code == 0 and ($result.stdout | str trim) != "" {
+            return ($result.stdout | str trim)
+        }
+
+        sleep 250ms
+    }
 }

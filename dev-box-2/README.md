@@ -39,30 +39,19 @@ The "dev box" subproject is not trying to define a control plane for agentic dev
 
 Follow these instructions to create and use a "dev box".
 
-1. Overlay the `vm` and project scripts
+1. Overlay the `dev-box` module
    - ```nushell
-     overlay use --prefix ../nushell/scripts/vm.nu
+     overlay use --prefix dev-box.nu
      ```
+2. Start a new dev box
    - ```nushell
-     overlay use --prefix do.nu
+     dev-box start
      ```
-2. Pull the base image into a local image name
-   - ```nushell
-     do pull
-     ```
-3. Create a runnable VM clone from the local image
-   - ```nushell
-     do create
-     ```
-4. Start headless and map the current directory into the guest
-   - ```nushell
-     do start
-     ```
-5. Get a shell in the VM (no SSH, no passwords, no IP lookup).
+3. Get a shell in the VM (no SSH, no passwords, no IP lookup).
    - ```nushell
      vm shell dev-box-2
      ```
-6. Or SSH in
+4. Or SSH in
    - One-time setup to push your SSH key:
      ```nushell
      vm setup-ssh dev-box-2
@@ -71,16 +60,16 @@ Follow these instructions to create and use a "dev box".
      ```nushell
      vm ssh dev-box-2
      ```
-7. Inspect VMs as structured data.
+5. When you are finished, stop the VM:
    - ```nushell
-     do list
+     vm stop dev-box-2
      ```
-8. Stop, suspend, or delete.
-   - ```nushell
-     do stop
-     do suspend
-     do delete
-     ```
+
+Tip: Set the log level to see what's going on.
+
+```nushell
+$env.NU_LOG_LEVEL = "DEBUG"
+```
 
 
 ## Wish List
@@ -89,7 +78,9 @@ General clean-ups, TODOs and things I wish to implement for this project:
 
 - [ ] IN PROGRESS Flesh out `vm.nu` into a stable "daily-driver" command layer. I like the structured output and completions. I'm not sure I want the ssh setup stuff. I think we just will ssh via tart exec.
    - DONE Reduce `vm.nu`. I tried "letting it go" but the chaos accumulates too fast. We have something working (the first important part) but now we need to capture it to `main` and NOT capture toxic waste (the 2nd important part?)
-   - Make the conntectivity story clear. I really like the `vm shell` command as a compressed, direct, and interpretable (I mean if you can fit in your mental model that there is a Tart agent) way to get from your host commandline to a commandline in the dev box. What I want to do is compare/contrast it with an SSH based flow, which accomplishes the same thing but by way of SSH machinery both on the client and server side. We need to treat SSH as a first class citizen because of its ubiquity (I plan to connect via VS Code's SSH remote development facilities, and maybe even JetBrains' as well). Wait, I'm continually confused about how terminal emulators (or the PTY?) work... if I `tart exec -it dev-box-2 bash` into the VM... how is my terminal width being communicated? Is SSH in the mix actually? Interesting, when connecting with SSH there are more env vars, like XDG_ ones and more bizarelly the PATH is quite different. It seems like the Tart agent route is a non-login shell, which keeps me some pause.
+   - IN PROGRESS Clear out commands from `do.nu` that are already covered by `vm.nu`. I keep getting my wires crossed. Why do I have `do start` when there is `vm run`? 
+   - Make the connectivity story clear. I really like the `vm shell` command as a compressed, direct, and interpretable (I mean if you can fit in your mental model that there is a Tart agent) way to get from your host commandline to a commandline in the dev box. What I want to do is compare/contrast it with an SSH based flow, which accomplishes the same thing but by way of SSH machinery both on the client and server side. We need to treat SSH as a first class citizen because of its ubiquity (I plan to connect via VS Code's SSH remote development facilities, and maybe even JetBrains' as well). Wait, I'm continually confused about how terminal emulators (or the PTY?) work... if I `tart exec -it dev-box-2 bash` into the VM... how is my terminal width being communicated? Is SSH in the mix actually? Interesting, when connecting with SSH there are more env vars, like XDG_ ones and more bizarelly the PATH is quite different. It seems like the Tart agent route is a non-login shell, which keeps me some pause.
+- [ ] Figure out mounting rules
 - [ ] First cut at dev-box. We will rename it from dev-box-2 to dev-box. Incorporate some of the "vision" language from the 'dev-box' branch (we are on the dev-box-2 branch), and have a starting point for the next wish list items.
 - [ ] Flesh out `dev-box` environment bootstrap. Add Nushell, core CLI tools, git). This should be like my dev docker container.
    - This may be challenging. There is no Dockerfile here. What does an install even look like? Some good ole' scripting here.
@@ -97,7 +88,12 @@ General clean-ups, TODOs and things I wish to implement for this project:
 - [ ] Figure out what Tart `softnet` actually is, how it behaves in practice, and whether it is needed in `vm.nu` for this project's default path.
 - [ ] Revisit the `vm forward` port-forwarding functionality and decide if we should keep it, simplify it, or replace it with a clearer recommended workflow.
 - [ ] `known_hosts` is not being written to in the ssh flow. Not sure why. This is causing the "permanently added" line to print everytime I connect which is noise.
-
+- [ ] Figure out where the details are about Cirrus Linux VM images. I can only see this listing of packages which suggest that no Linux images have been published since 2024 (<https://github.com/orgs/cirruslabs/packages?repo_name=linux-image-templates>, but then I see that there [are commits in recent months](https://github.com/cirruslabs/linux-image-templates/commit/a0e6f2c71f11be7cc43dc14e8a20aea5580340e9) in the `cirruslabs/linux-image-templates` repo. Not sure where to find latest Linux images or if I need to be building my own.
+- [ ] Ghostty ssh behavior. I noticed that `ssh` in Ghostty is actually a wrapped command that is auto-loaded. First of all, how is this even auto-loaded? What advantages am I getting with this? Seems neat but at face value I don't understand. <https://github.com/dmatos2012/ghostty/blob/main/src/shell-integration/nushell/vendor/autoload/ghostty.nu>
+- [ ] Removing a VM
+- [ ] Figure out if the Nushell job is actually working as intended. At first glance, the VM doesn't seem to stop when I exit the Nushell session. My understanding was that when a session stops, all its jobs are cancelled.
+- [ ] `vm list` should be more abbreviated. The 'accessed' field is too long and unnecessary. 'State' and 'Running' are redundant.
+- [ ] Figure out conventions on starting/creating dev boxes w.r.t. to the name. E.g. a new 'dev-box start' should auto-increment to dev-box-3, dev-box-4, etc?
 
 ## Reference
 
