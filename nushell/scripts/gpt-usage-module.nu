@@ -2,11 +2,14 @@ use zdu.nu err
 
 # WARNING: Mostly AI generated. The UX is carefully considered, and I've pared down the complexity.
 
-# Read the weekly ChatGPT subscription quota exposed by Codex.
+# Read the ChatGPT subscription quotas exposed by Codex.
 # Requires the Codex CLI signed in with ChatGPT (`codex login`).
 #
 # Example:
 #   > gpt-usage
+#   5hr window · resets in 3h 37m
+#   ███████████████████░ 98% left 🟢 Plenty
+#
 #   Weekly · resets in 3d 4h
 #   ███████████████████░ 95% left 🟢 Plenty
 export def gpt-usage [] {
@@ -24,14 +27,27 @@ export def gpt-usage [] {
     if $bucket.limitId? != "codex" {
         err "Codex returned no codex quota bucket."
     }
-    if $bucket.secondary? != null {
-        print --stderr "Warning: ignoring an additional quota window. Using the primary window only."
-    }
-    let window = $bucket.primary?
-    if $window == null {
+    let primary = $bucket.primary?
+    if $primary == null {
         err "Codex returned no primary quota window."
     }
 
+    let now = date now
+    mut output = format-window $primary $now
+
+    # The "secondary" bucket is just the 5-hour quota window that
+    # you get with a Plus account. There is no 5-hour quota on the
+    # Pro accounts.
+    #
+    let secondary = $bucket.secondary?
+    if $secondary != null {
+        $output += $"\n\n(format-window $secondary $now)"
+    }
+
+    $output
+}
+
+def format-window [window: record, now: datetime] {
     let duration = if $window.windowDurationMins? != null {
         $window.windowDurationMins * 1min
     }
@@ -50,7 +66,7 @@ export def gpt-usage [] {
         remaining_percent: $remaining_percent
         resets_at: $resets_at
     }
-    format-usage $usage (date now)
+    format-usage $usage $now
 }
 
 def format-usage [usage: record, now: datetime] {
