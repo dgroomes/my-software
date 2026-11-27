@@ -529,10 +529,27 @@ export def upgrade-gradle-wrapper [gradle_version: string = "8.13"  --depth: int
     }
 }
 
-# Open a directory or file in Visual Studio Code
-export def code [file_or_dir: string] {
-    let path = $file_or_dir | path expand
-    ^open -a `/Applications/Visual Studio Code.app` $path
+# Open VS Code.
+#
+# This is my alternative to VS Code's own "code" command. The difference is that I don't want to bother with installing
+# "code" somewhere on my PATH. Instead, we can just launch the VS Code app via the mac "open" command.
+export def vscode [
+    file_or_dir?: string
+    --agents # Open VS Code in the Agents window.
+] {
+    # "-a" selects the application, specified here by its app bundle path.
+    mut open_args = ["-a" "/Applications/Visual Studio Code.app"]
+    if $file_or_dir != null {
+        $open_args ++= [($file_or_dir | path expand)]
+    }
+
+    mut vscode_args = []
+    if $agents {
+        $vscode_args ++= ["--agents"]
+    }
+
+    # macOS "open" passes everything after "--args" to VS Code.
+    ^open ...$open_args --args ...$vscode_args
 }
 
 # Open a directory or file in Cursor
