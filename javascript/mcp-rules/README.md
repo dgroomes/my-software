@@ -186,3 +186,4 @@ General clean-ups, TODOs and things I wish to implement for this project:
 - [ ] Upgrade to MCP inspector 2.0. I tried it but it isn't interacting with the rules MCP server properly. When invoking "load_rules", the UI spins.
 - [x] DONE Consider calling it "user global" for clarity, to contrast with "user project" (or even name that "user local").
 - [ ] Make it clear that I've only implemented global and local "launch" dir rule loading, not a mechanism for loading rules as the agent moves around dirs. That's a job for the agent to do and thankfully there's decent standardization on AGENTS.md, and also I don't often use that feature.
+- [ ] Document how I install the Rules MCP server for GitHub Copilot in VS Code. Test the instructions on a fresh setup and verify that a new Copilot session calls `load_rules` at startup and receives my global rules.

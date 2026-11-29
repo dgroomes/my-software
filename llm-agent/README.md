@@ -1,20 +1,49 @@
 # llm-agent
 
-My personal rules for LLM agents like Claude Code, GitHub Copilot, etc.
+<!-- This is a voice-protected document. I am the sole author. No agent edits allowed. -->
 
-I'm still learning what is effective. I'm trying to keep things short, especially because that's the constant advice from people at Anthropic, etc. It's a balance between simple (quint but probably effective) and complex (ambitious but probably inconsistently followed).
+My personal rules and *rules loading mechanism* for LLM agent harnesses like Claude Code, Codex, GitHub Copilot, etc.
 
 
-## Auto-loading Strategy
+## Overview
 
-I'm using my Rules MCP server to auto-load my rules. This takes some bootstrapping gymnastics to convince the agents to actually load the rules.
+Over time, the "meta" for writing agent rules (often called "instructions") has changed. For models like GPT-4o, the instruction following wasn't great. You had to rely on tricks like screaming rules in uppercase ("NEVER edit function xyz") and being very limited about the total set of rules.
 
-We'll express a "START_HERE and load the rules via the MCP tool" instruction in each of the vendor-specific rules locations. This stinks a bit because we're cluttering the home directory with these files and paying the cost of maintenance, but this will have to do. One day there will likely be standardization.
+Now, models are incredibly effective at instruction following so you can add more than ever. But they're also so much better at understanding intent and doing the idiomatic thing, so you don't have as broad of a need for detailed rules. I'm still trying to figure out what works best.  This `llm-agent/` directory is designed to capture my own global rules and my thinking about rules. 
 
-For Codex, we'll maintain a global `~/.codex/AGENTS.md` file with the instruction.
+But beyond the rules themselves, I've struggled with how to literally load my rules text into each of the agent harnesses I use. The `llm-agent/` directory also captures the mechanical details of my *rules loading mechanism*.
 
-For Claude, we'll maintain a global `~/.claude/CLAUDE.md` file with the instruction.
 
-For GitHub Copilot in VS Code, it's a bit more complicated. You have to use special front-matter in the markdown file to indicate that the instructions should apply to all files, you have to name the file ending with `.instructions.md`, and there isn't a default global location for rules.
+## Structure
 
-VS Code does have an experimental setting for additional rules locations. See the `vscode/settings.json` file for details. I've really struggled to come up with a sane place for this. I don't really want to make up an "official looking" directory, like `~/.github` and `~/.github/instructions` because that might embed a misconception into my long term memory, thinking that's somehow an official directory. (I keep thinking it is but it's empty. I don't even know where `gh` keeps data, if anywhere). To reduce the pollution in the home directory, I'll go with `~/.config/llm-agent/COPILOT_START_HERE.instructions.md` for now.
+See my [*mac-os* installation guide and accompanying Nushell scripts](../mac-os/README.md) for the commands I use to install my rules and prompts (I have NOT thought too critically about the prompts and skills).
+
+- [`AGENTS.md`](AGENTS.md) is my own custom rules file. I install it to `~/.config/llm-agent/AGENTS.md`
+- [`prompts/`](prompts/) has my own custom prompts. I install them to `~/.config/llm-agent/prompts/`
+- [`skills/`](skills/) has my own custom skills (and I've kind of abandoned this)
+
+
+## Rules Loading Mechanism
+
+In a perfect world, we'd have one way to say "Hey agent, here are my global rules". Sadly, each harness has a different convention for loading these rules:
+
+- Codex reads `~/.codex/AGENTS.md`. [Codex docs](https://learn.chatgpt.com/docs/agent-configuration/agents-md#create-global-guidance)
+- Claude Code reads `~/.claude/CLAUDE.md`. [Claude Code docs](https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files)
+- GitHub Copilot (I use it via VS Code) reads `~/.copilot/copilot-instructions.md`. [VS Code docs](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference#user-instructions)
+
+To break this problem down, I think about the "rules loading mechanism" as a layer between the agent and global user rules:   
+
+<!-- The diagrams are managed with my-max-graph (https://github.com/dgroomes/my-max-graph). Edit the matching XML for each SVG. Render the XML into SVG with 'mmg render ...' -->
+<img src="rules-loading-overview.svg" alt="">
+
+In fact, this layer is where we can add our own *software shim* ([1][wiki-software-shim], [2][microsoft-demystifying-shims]). A shim operates at the interface between two components to make them compatible with each other.
+
+My shim is a combination of a custom [Rules MCP server](../javascript/mcp-rules) and a "START HERE" rule to try to convince the agent to use the Rules MCP server at the beginning of a session. I have to maintain each harness's global rules file (e.g. `~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md`) to include the "START HERE" snippet, which asks the model to call the `load_rules` tool from my [Rules MCP server](../javascript/mcp-rules). Then, the server locates my rules at my own conventional locations (e.g. `~/.config/llm-agent/AGENTS.md`).
+
+Overall, this is some unfortunate gymnastics, but it's what I've got for now. Here is the detailed flow:
+
+<img src="rules-loading-sequence.svg" alt="">
+
+
+[wiki-software-shim]: https://en.wikipedia.org/wiki/Shim_(computing)
+[microsoft-demystifying-shims]: https://techcommunity.microsoft.com/blog/askperf/demystifying-shims---or---using-the-app-compat-toolkit-to-make-your-old-stuff-wo/374947

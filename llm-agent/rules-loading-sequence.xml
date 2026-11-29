@@ -1,0 +1,323 @@
+<GraphDataModel>
+  <root>
+    <Cell id="0"><Object as="style" /></Cell>
+    <Cell id="1" parent="0"><Object as="style" /></Cell>
+
+    <Cell id="canvas" vertex="1" parent="1">
+      <Geometry _x="0" _y="0" _width="1174" _height="837" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+
+    <!-- Keep the shim's two runtime participants in the same visual group. -->
+    <Cell id="shim" vertex="1" parent="1">
+      <Geometry _x="482" _y="20" _width="448" _height="797" as="geometry" />
+      <Object fillColor="#F1F7F3" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="shim-header" vertex="1" parent="shim">
+      <Geometry _x="0" _y="0" _width="448" _height="34" as="geometry" />
+      <Object fillColor="#DCEDE2" strokeColor="#9BB6A8" as="style" />
+    </Cell>
+    <Cell id="shim-label" value="Shim" vertex="1" parent="shim">
+      <Geometry _x="4" _y="4" _width="440" _height="26" as="geometry" />
+      <Object fontFamily="Arial" fontSize="17" fontColor="#2E5A48" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="agent" vertex="1" parent="1">
+      <Geometry _x="26" _y="20" _width="436" _height="797" as="geometry" />
+      <Object fillColor="#F2F6FB" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="agent-header" vertex="1" parent="agent">
+      <Geometry _x="0" _y="0" _width="436" _height="34" as="geometry" />
+      <Object fillColor="#DEEAF5" strokeColor="#9EADBA" as="style" />
+    </Cell>
+    <Cell id="agent-label" value="Agent" vertex="1" parent="agent">
+      <Geometry _x="4" _y="4" _width="428" _height="26" as="geometry" />
+      <Object fontFamily="Arial" fontSize="17" fontColor="#24384A" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="harness-lifeline" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="123" _y="114" as="sourcePoint" />
+        <Point _x="123" _y="815" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#9EADBA" strokeWidth="1" endArrow="none" dashed="1" dashPattern="3 4" as="style" />
+    </Cell>
+    <Cell id="llm-lifeline" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="365" _y="114" as="sourcePoint" />
+        <Point _x="365" _y="815" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#9EADBA" strokeWidth="1" endArrow="none" dashed="1" dashPattern="3 4" as="style" />
+    </Cell>
+    <Cell id="startup-file-lifeline" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="617" _y="114" as="sourcePoint" />
+        <Point _x="617" _y="815" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#9EADBA" strokeWidth="1" endArrow="none" dashed="1" dashPattern="3 4" as="style" />
+    </Cell>
+    <Cell id="mcp-lifeline" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="821" _y="114" as="sourcePoint" />
+        <Point _x="821" _y="815" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#9EADBA" strokeWidth="1" endArrow="none" dashed="1" dashPattern="3 4" as="style" />
+    </Cell>
+    <Cell id="global-rules-lifeline" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="1051" _y="114" as="sourcePoint" />
+        <Point _x="1051" _y="815" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#9EADBA" strokeWidth="1" endArrow="none" dashed="1" dashPattern="3 4" as="style" />
+    </Cell>
+    <Cell id="harness" vertex="1" parent="agent">
+      <Geometry _x="8" _y="42" _width="178" _height="52" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="#9EADBA" as="style" />
+    </Cell>
+    <Cell id="harness-label" value="Harness" vertex="1" parent="harness">
+      <Geometry _x="2" _y="12" _width="174" _height="28" as="geometry" />
+      <Object fontFamily="Arial" fontSize="16" fontColor="#24384A" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="llm" vertex="1" parent="agent">
+      <Geometry _x="250" _y="42" _width="178" _height="52" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="#9EADBA" as="style" />
+    </Cell>
+    <Cell id="llm-label" value="LLM" vertex="1" parent="llm">
+      <Geometry _x="2" _y="12" _width="174" _height="28" as="geometry" />
+      <Object fontFamily="Arial" fontSize="16" fontColor="#24384A" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="startup-file" vertex="1" parent="shim">
+      <Geometry _x="37" _y="42" _width="196" _height="52" as="geometry" />
+      <Object fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="startup-file-top" vertex="1" parent="startup-file">
+      <Geometry _x="0" _y="0" _width="180" _height="16" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="startup-file-body" vertex="1" parent="startup-file">
+      <Geometry _x="0" _y="16" _width="196" _height="36" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="startup-file-outline" edge="1" parent="startup-file">
+      <Geometry relative="1" as="geometry">
+        <Point _x="0" _y="0" as="sourcePoint" />
+        <Array as="points">
+          <Point _x="180" _y="0" />
+          <Point _x="196" _y="16" />
+          <Point _x="196" _y="52" />
+          <Point _x="0" _y="52" />
+        </Array>
+        <Point _x="0" _y="0" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#9BB6A8" strokeWidth="1.2" as="style" />
+    </Cell>
+    <Cell id="startup-file-fold" edge="1" parent="startup-file">
+      <Geometry relative="1" as="geometry">
+        <Point _x="180" _y="0" as="sourcePoint" />
+        <Array as="points">
+          <Point _x="180" _y="16" />
+        </Array>
+        <Point _x="196" _y="16" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#9BB6A8" strokeWidth="1.2" as="style" />
+    </Cell>
+    <Cell id="startup-file-title" value="Harness rules file" vertex="1" parent="startup-file">
+      <Geometry _x="7" _y="10" _width="182" _height="32" as="geometry" />
+      <Object fontFamily="Arial" fontColor="#2E5A48" fontSize="15" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="mcp" vertex="1" parent="shim">
+      <Geometry _x="239" _y="42" _width="200" _height="52" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="#9BB6A8" as="style" />
+    </Cell>
+    <Cell id="mcp-label" value="Rules MCP server" vertex="1" parent="mcp">
+      <Geometry _x="4" _y="12" _width="192" _height="28" as="geometry" />
+      <Object fontFamily="Arial" fontSize="16" fontColor="#2E5A48" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="global-rules" vertex="1" parent="1">
+      <Geometry _x="950" _y="62" _width="202" _height="52" as="geometry" />
+      <Object fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="global-rules-top" vertex="1" parent="global-rules">
+      <Geometry _x="0" _y="0" _width="186" _height="16" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="global-rules-body" vertex="1" parent="global-rules">
+      <Geometry _x="0" _y="16" _width="202" _height="36" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="global-rules-outline" edge="1" parent="global-rules">
+      <Geometry relative="1" as="geometry">
+        <Point _x="0" _y="0" as="sourcePoint" />
+        <Array as="points">
+          <Point _x="186" _y="0" />
+          <Point _x="202" _y="16" />
+          <Point _x="202" _y="52" />
+          <Point _x="0" _y="52" />
+        </Array>
+        <Point _x="0" _y="0" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#899CAD" strokeWidth="1.2" as="style" />
+    </Cell>
+    <Cell id="global-rules-fold" edge="1" parent="global-rules">
+      <Geometry relative="1" as="geometry">
+        <Point _x="186" _y="0" as="sourcePoint" />
+        <Array as="points">
+          <Point _x="186" _y="16" />
+        </Array>
+        <Point _x="202" _y="16" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#899CAD" strokeWidth="1.2" as="style" />
+    </Cell>
+    <Cell id="global-rules-label" value="Global rules" vertex="1" parent="global-rules">
+      <Geometry _x="5" _y="5" _width="192" _height="22" as="geometry" />
+      <Object fontFamily="Arial" fontColor="#24384A" fontSize="16" fillColor="none" strokeColor="none" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="global-rules-file" value="AGENTS.md" vertex="1" parent="global-rules">
+      <Geometry _x="5" _y="28" _width="192" _height="18" as="geometry" />
+      <Object fontFamily="Menlo" fontColor="#4B6072" fontSize="13" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+
+    <!-- The same read and reply apply to whichever path the harness uses. -->
+    <Cell id="read-startup" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="123" _y="162" as="sourcePoint" />
+        <Point _x="617" _y="162" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#2E5A48" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" as="style" />
+    </Cell>
+    <Cell id="read-startup-label" value="Read harness rules" vertex="1" parent="1">
+      <Geometry _x="135" _y="135" _width="218" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontColor="#2E5A48" fontSize="14" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+
+    <Cell id="alt-frame" vertex="1" parent="1">
+      <Geometry _x="493" _y="186" _width="248" _height="136" as="geometry" />
+      <Object fillColor="#F8FBF9" strokeColor="#9BB6A8" as="style" />
+    </Cell>
+    <Cell id="alt-tab" value="alt" vertex="1" parent="1">
+      <Geometry _x="493" _y="186" _width="41" _height="25" as="geometry" />
+      <Object fontFamily="Menlo" fontColor="#2E5A48" fontSize="13" fillColor="#DCEDE2" strokeColor="#9BB6A8" as="style" />
+    </Cell>
+    <Cell id="codex-path" value="~/.codex/AGENTS.md" vertex="1" parent="1">
+      <Geometry _x="501" _y="220" _width="232" _height="21" as="geometry" />
+      <Object fontFamily="Menlo" fontColor="#2E5A48" fontSize="11" align="left" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="claude-separator" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="500" _y="247" as="sourcePoint" />
+        <Point _x="734" _y="247" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" dashed="1" dashPattern="3 5" strokeColor="#AFBFB5" strokeWidth="0.75" as="style" />
+    </Cell>
+    <Cell id="claude-path" value="~/.claude/CLAUDE.md" vertex="1" parent="1">
+      <Geometry _x="501" _y="255" _width="232" _height="21" as="geometry" />
+      <Object fontFamily="Menlo" fontColor="#2E5A48" fontSize="11" align="left" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="copilot-separator" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="500" _y="282" as="sourcePoint" />
+        <Point _x="734" _y="282" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" dashed="1" dashPattern="3 5" strokeColor="#AFBFB5" strokeWidth="0.75" as="style" />
+    </Cell>
+    <Cell id="copilot-path" value="~/.copilot/copilot-instructions.md" vertex="1" parent="1">
+      <Geometry _x="501" _y="290" _width="232" _height="21" as="geometry" />
+      <Object fontFamily="Menlo" fontColor="#2E5A48" fontSize="11" align="left" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+
+    <Cell id="return-startup" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="617" _y="372" as="sourcePoint" />
+        <Point _x="123" _y="372" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#2E5A48" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" dashed="1" dashPattern="5 4" as="style" />
+    </Cell>
+    <Cell id="return-startup-label" value='Return "START HERE"' vertex="1" parent="1">
+      <Geometry _x="135" _y="345" _width="218" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="add-startup" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="123" _y="431" as="sourcePoint" />
+        <Point _x="365" _y="431" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#24384A" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" as="style" />
+    </Cell>
+    <Cell id="add-startup-label" value='Add "START HERE" to context' vertex="1" parent="1">
+      <Geometry _x="131" _y="404" _width="226" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#24384A" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="request-tool" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="365" _y="490" as="sourcePoint" />
+        <Point _x="123" _y="490" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#24384A" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" as="style" />
+    </Cell>
+    <Cell id="request-tool-verb" value="Request" vertex="1" parent="1">
+      <Geometry _x="161" _y="463" _width="62" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#24384A" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="request-tool-tool" value="load_rules" vertex="1" parent="1">
+      <Geometry _x="227" _y="464" _width="100" _height="19" as="geometry" />
+      <Object fontFamily="Menlo" fontSize="13" fontColor="#24384A" fillColor="#EDF3F8" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="call-tool" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="123" _y="549" as="sourcePoint" />
+        <Point _x="821" _y="549" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#2E5A48" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" as="style" />
+    </Cell>
+    <Cell id="call-tool-verb" value="Call" vertex="1" parent="1">
+      <Geometry _x="638" _y="522" _width="32" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="call-tool-tool" value="load_rules" vertex="1" parent="1">
+      <Geometry _x="674" _y="523" _width="100" _height="19" as="geometry" />
+      <Object fontFamily="Menlo" fontSize="13" fontColor="#2E5A48" fillColor="#DCEDE2" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="read-global" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="821" _y="608" as="sourcePoint" />
+        <Point _x="1051" _y="608" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#2E5A48" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" as="style" />
+    </Cell>
+    <Cell id="read-global-label" value="Read global rules" vertex="1" parent="1">
+      <Geometry _x="833" _y="581" _width="206" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="return-file" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="1051" _y="667" as="sourcePoint" />
+        <Point _x="821" _y="667" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#2E5A48" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" dashed="1" dashPattern="5 4" as="style" />
+    </Cell>
+    <Cell id="return-file-label" value="Return file contents" vertex="1" parent="1">
+      <Geometry _x="833" _y="640" _width="206" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="return-rules" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="821" _y="726" as="sourcePoint" />
+        <Point _x="123" _y="726" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#2E5A48" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" dashed="1" dashPattern="5 4" as="style" />
+    </Cell>
+    <Cell id="return-rules-label" value="Return rules as text" vertex="1" parent="1">
+      <Geometry _x="595" _y="699" _width="217" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="add-rules" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="123" _y="785" as="sourcePoint" />
+        <Point _x="365" _y="785" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#24384A" strokeWidth="1.5" endArrow="block" endFill="1" endSize="6" as="style" />
+    </Cell>
+    <Cell id="add-rules-label" value="Add rules to model context" vertex="1" parent="1">
+      <Geometry _x="131" _y="758" _width="226" _height="21" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#24384A" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+  </root>
+</GraphDataModel>

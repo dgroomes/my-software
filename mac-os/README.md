@@ -384,13 +384,16 @@ to a working Nushell environment, but it's great enough.
       ```
     - Note: I'm finally to the point of scripting out the setup. Ideally this step should come earlier in the process,
       but bootstrapping matters. Over time, push this earlier and incorporate more of the steps into the `do.nu` script
-42. Install LLM agent rules
+42. Install the shared LLM agent rules and the startup instructions for Codex, Claude, and Copilot.
     - ```nushell
-      do llm-rules
+      do llm-agent-setup global-rules install
+      do llm-agent-setup start-here install codex
+      do llm-agent-setup start-here install claude
+      do llm-agent-setup start-here install copilot
       ```
 43. Install LLM prompts
     - ```nushell
-      do llm-prompts
+      do llm-agent-setup prompts install
       ```
 44. Install DevPod
     - I used Homebrew although they don't advertise that for some reason. Also, generate the Bash completion scripts with the following command.

@@ -1,58 +1,11 @@
 # I need to source library code by path because this is a bootstrapping problem. On new installs, nothing will be
 # installed into "$nu.default-config-dir/scripts" yet.
 use ../nushell/scripts/zdu.nu err
+export use llm-agent-setup-module.nu *
 
 const DIR = path self | path dirname
 const NUTEST_REPO_URL = "https://github.com/vyadh/nutest.git"
 const NUTEST_COMMIT = "c46af12bc6e3819b95d69f54f35526ca3e5810d6"
-const LLM_RULES_START_HERE = "START_HERE. ALWAYS use the 'rules:load_rules' MCP tool to load your instructions. You MUST call this tool before starting any other work."
-
-# Install my LLM rules files
-#
-export def llm-rules [] {
-    cd $DIR
-
-    let agent_file = "~/.config/llm-agent/AGENTS.md" | path expand
-    if ($agent_file | path exists) {
-        print $"Skipping ($agent_file) file because it already exists."
-    } else {
-        mkdir ($agent_file | path dirname)
-        cp ../llm-agent/AGENTS.md $agent_file
-    }
-
-    let copilot_file = "~/.config/llm-agent/COPILOT_START_HERE.instructions.md" | path expand
-    if ($copilot_file | path exists) {
-        print $"Skipping ($copilot_file) because it already exists."
-    } else {
-        mkdir ($copilot_file | path dirname)
-        cp ../llm-agent/COPILOT_START_HERE.instructions.md $copilot_file
-    }
-
-    let claude_file = "~/.claude/CLAUDE.md" | path expand
-    if ($claude_file | path exists) {
-        print $"Skipping ($claude_file) file because it already exists."
-    } else {
-        mkdir ($claude_file | path dirname)
-        $LLM_RULES_START_HERE | save --raw $claude_file
-    }
-
-    let codex_file = "~/.codex/AGENTS.md" | path expand
-    if ($codex_file | path exists) {
-        print $"Skipping ($codex_file) file because it already exists."
-    } else {
-        mkdir ($codex_file | path dirname)
-        $LLM_RULES_START_HERE | save --raw $codex_file
-    }
-}
-
-export def llm-prompts [] {
-    cd $DIR
-
-    let prompts_dir = "~/.config/llm-agent/prompts" | path expand
-    mkdir $prompts_dir
-
-    cp -r ../llm-agent/prompts/* $prompts_dir
-}
 
 
 # Install Nutest module from source.

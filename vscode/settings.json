@@ -14,14 +14,6 @@
     // file and its container folder are siblings.
     "workbench.tree.indent": 16,
 
-    "chat.instructionsFilesLocations": {
-
-        // I thought I could use a variable here for the home directory, but it doesn't work.
-        "/Users/davidgroomes/.config/llm-agent": true,
-        // Also keep the default location. I think I need to explicitly add this because I've overridden the default property value.
-        ".github/instructions": true
-    },
-
     // I don't want the distraction of a notification sound when Copilot chat needs my attention. If I've left the
     // window, I'm controlling my own attention. I'll get back to it on my own terms.
     "chat.notifyWindowOnResponseReceived": "off",

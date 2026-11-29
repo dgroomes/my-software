@@ -1,0 +1,83 @@
+<GraphDataModel>
+  <root>
+    <Cell id="0"><Object as="style" /></Cell>
+    <Cell id="1" parent="0"><Object as="style" /></Cell>
+
+    <Cell id="canvas" vertex="1" parent="1">
+      <Geometry _x="0" _y="0" _width="806" _height="154" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="agent" vertex="1" parent="1">
+      <Geometry _x="22" _y="33" _width="176" _height="88" as="geometry" />
+      <Object rounded="1" arcSize="18" fillColor="#FFFFFF" strokeColor="#AAB9C7" as="style" />
+    </Cell>
+    <Cell id="agent-title" value="Agent" vertex="1" parent="agent">
+      <Geometry _x="6" _y="17" _width="164" _height="27" as="geometry" />
+      <Object fontFamily="Arial" fontSize="19" fontStyle="1" fontColor="#24384A" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="agent-members" value="Harness + LLM" vertex="1" parent="agent">
+      <Geometry _x="6" _y="48" _width="164" _height="22" as="geometry" />
+      <Object fontFamily="Arial" fontSize="14" fontColor="#4B6072" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="mechanism" vertex="1" parent="1">
+      <Geometry _x="321" _y="44" _width="166" _height="66" as="geometry" />
+      <Object rounded="1" arcSize="18" fillColor="#EAF4EC" strokeColor="#9BB6A8" as="style" />
+    </Cell>
+    <Cell id="mechanism-gear-center" vertex="1" parent="mechanism">
+      <Geometry _x="79.5" _y="-3.5" _width="7" _height="7" as="geometry" />
+      <Object shape="ellipse" fillColor="#FFFFFF" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="mechanism-gear" value="⚙︎" vertex="1" parent="mechanism">
+      <Geometry _x="65" _y="-25" _width="36" _height="36" as="geometry" />
+      <Object fontFamily="Apple Symbols, DejaVu Sans, Segoe UI Symbol" fontSize="36" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+    <Cell id="mechanism-title" value="Rules loading mechanism" vertex="1" parent="mechanism">
+      <Geometry _x="3" _y="22" _width="160" _height="22" as="geometry" />
+      <Object fontFamily="Arial" fontSize="12" fontStyle="1" fontColor="#2E5A48" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+
+    <!-- Outline the rules file with a folded corner. -->
+    <Cell id="paper-outline" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="610" _y="28" as="sourcePoint" />
+        <Array as="points">
+          <Point _x="758" _y="28" />
+          <Point _x="784" _y="54" />
+          <Point _x="784" _y="126" />
+          <Point _x="610" _y="126" />
+        </Array>
+        <Point _x="610" _y="28" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#899CAD" strokeWidth="1.3" as="style" />
+    </Cell>
+    <Cell id="paper-fold" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="758" _y="28" as="sourcePoint" />
+        <Array as="points">
+          <Point _x="758" _y="54" />
+        </Array>
+        <Point _x="784" _y="54" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#899CAD" strokeWidth="1.3" as="style" />
+    </Cell>
+    <Cell id="rules-title" value="Global user rules" vertex="1" parent="1">
+      <Geometry _x="616" _y="63.5" _width="162" _height="27" as="geometry" />
+      <Object fontFamily="Arial" fontSize="19" fontStyle="1" fontColor="#24384A" fillColor="none" strokeColor="none" as="style" />
+    </Cell>
+
+    <Cell id="agent-to-mechanism" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="198" _y="77" as="sourcePoint" />
+        <Point _x="321" _y="77" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#808080" strokeWidth="1.4" as="style" />
+    </Cell>
+    <Cell id="mechanism-to-rules" edge="1" parent="1">
+      <Geometry relative="1" as="geometry">
+        <Point _x="487" _y="77" as="sourcePoint" />
+        <Point _x="610" _y="77" as="targetPoint" />
+      </Geometry>
+      <Object endArrow="none" strokeColor="#808080" strokeWidth="1.4" as="style" />
+    </Cell>
+  </root>
+</GraphDataModel>
