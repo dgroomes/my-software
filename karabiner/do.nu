@@ -27,7 +27,10 @@ export def backup [] {
     cd $DIR
 
     let installed_file_path = installed-file-path
-    if (not ($installed_file_path | path exists)) { return }
+    if not ($installed_file_path | path exists) {
+        # There's nothing to back up.
+        return
+    }
 
     let backup_name = bak-name-now $installed_file_path
     mv $installed_file_path $backup_name

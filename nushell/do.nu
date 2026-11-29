@@ -179,8 +179,8 @@ def install-nu-scripts-sourcer [installed_file_path nu_scripts_dir?] {
     if ($nu_scripts_dir == null) {
         # There's nothing to source. In this case, you may have a fresh install of Nu and you haven't cloned the
         # 'nu_scripts' repository yet.
+        "" | save --raw $installed_file_path
         print "Blank 'nu-scripts-sourcer.nu' file created."
-        touch $installed_file_path
         return
     }
 
