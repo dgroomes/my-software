@@ -1,5 +1,5 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
 import fs from "fs/promises";
 import path from "path";
 import os from "os";
@@ -105,11 +105,11 @@ async function loadRules() {
 }
 
 /**
- * Main entry point for the Rules MCP server.
+ * Create a Rules MCP server for an incoming stdio connection.
  *
  * This server provides a tool to load agent rules from conventional locations.
  */
-async function main() {
+function createServer() {
   const server = new McpServer({
     name: "Rules",
     version: "0.1.0"
@@ -119,18 +119,16 @@ async function main() {
     "load_rules",
     {
       description: "START HERE. Load agent rules from user-global and user-local locations. ONLY skip this if user explicitly says '!rules off'. You MUST call this tool before starting any other work.",
-      inputSchema: {}
+      annotations: { readOnlyHint: true, openWorldHint: false }
     },
     loadRules
   );
 
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-
-  console.error("Rules MCP Server started");
+  return server;
 }
 
-main().catch((error) => {
-  console.error("Fatal error:", error);
-  process.exit(1);
+serveStdio(createServer, {
+  onerror: (error) => console.error("Rules MCP Server error:", error)
 });
+
+console.error("Rules MCP Server started");

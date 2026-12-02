@@ -4,7 +4,7 @@ const DIR = path self | path dirname
 export def package-json [] {
     cd $DIR
 
-    let mcp_sdk = "1.30.0" # MCP SDK releases: https://github.com/modelcontextprotocol/typescript-sdk/releases
+    let mcp_sdk = "2.4.0" # MCP SDK releases: https://github.com/modelcontextprotocol/typescript-sdk/releases
     let typescript = "7.0.2" # TypeScript releases: https://github.com/microsoft/typescript-go/releases
     let types_node = "26.1.2"
 
@@ -15,7 +15,7 @@ export def package-json [] {
         type: "module",
         main: "dist/index.js",
         dependencies: {
-            "@modelcontextprotocol/sdk": $mcp_sdk
+            "@modelcontextprotocol/server": $mcp_sdk
         },
         devDependencies: {
             typescript: $typescript,
@@ -23,7 +23,7 @@ export def package-json [] {
         }
     }
 
-    $packageJson | save --force package.json
+    (($packageJson | to json) + "\n") | save --force --raw package.json
 }
 
 export def install [] {

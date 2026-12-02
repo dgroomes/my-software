@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/index.js",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.30.0"
+    "@modelcontextprotocol/server": "2.4.0"
   },
   "devDependencies": {
     "typescript": "7.0.2",
