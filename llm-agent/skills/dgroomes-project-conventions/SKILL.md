@@ -44,6 +44,10 @@ This skill captures the conventions and patterns used across dgroomes' personal 
 - Provides expanded context, motivation, or explanation
 - Can include multiple paragraphs
 - No "Follow these instructions" here - that goes in Instructions section
+- **Personal-use statement.** End a playground's root README Overview with a standalone paragraph containing the sentence
+  "This project is designed for my own personal use." It reminds me to build around my own interests and workflows and
+  tells readers what scope to expect. It's a small point, and putting it up front interrupts the introduction.
+  At the end of Overview, the note is still early in the README, after I've explained what the project is about.
 
 ### Instructions Section
 

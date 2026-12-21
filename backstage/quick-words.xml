@@ -1,0 +1,72 @@
+<GraphDataModel>
+  <root>
+    <Cell id="0">
+      <Object as="style" />
+    </Cell>
+    <Cell id="1" parent="0">
+      <Object as="style" />
+    </Cell>
+    <Cell id="canvas" value="" vertex="1" parent="1">
+      <Geometry _x="0" _y="0" _width="510" _height="254" as="geometry" />
+      <Object fillColor="#FFFFFF" strokeColor="none" fontColor="#24384A" fontFamily="Arial" fontSize="16" as="style" />
+    </Cell>
+    <Cell id="loop" value="" vertex="1" parent="1">
+      <Geometry _x="55" _y="86" _width="400" _height="113" as="geometry" />
+      <Object fillColor="none" strokeColor="#AEC0CD" fontColor="#24384A" fontFamily="Arial" fontSize="16" as="style" />
+    </Cell>
+    <Cell id="me" value="Me" vertex="1" parent="1">
+      <Geometry _x="52" _y="15" _width="108" _height="30" as="geometry" />
+      <Object fillColor="#E7F1EB" strokeColor="#C5D2DB" fontColor="#24384A" fontFamily="Arial" fontSize="17" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="me-line" value="" edge="1" parent="1">
+      <Geometry relative="1" _y="12" as="geometry">
+        <Point _x="106" _y="45" as="sourcePoint" />
+        <Point _x="106" _y="240" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#C7D2DB" strokeWidth="1.6" dashed="1" endArrow="none" fontColor="#24384A" fontFamily="Arial" fontSize="15" as="style" />
+    </Cell>
+    <Cell id="agent" value="Agent" vertex="1" parent="1">
+      <Geometry _x="350" _y="15" _width="108" _height="30" as="geometry" />
+      <Object fillColor="#E9F0F6" strokeColor="#C5D2DB" fontColor="#24384A" fontFamily="Arial" fontSize="17" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="agent-line" value="" edge="1" parent="1">
+      <Geometry relative="1" _y="12" as="geometry">
+        <Point _x="404" _y="45" as="sourcePoint" />
+        <Point _x="404" _y="240" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#C7D2DB" strokeWidth="1.6" dashed="1" endArrow="none" fontColor="#24384A" fontFamily="Arial" fontSize="15" as="style" />
+    </Cell>
+    <Cell id="loop-tab" value="loop [as needed]" vertex="1" parent="1">
+      <Geometry _x="55" _y="86" _width="121" _height="21" as="geometry" />
+      <Object fillColor="#EDF3F7" strokeColor="#AEC0CD" fontColor="#24384A" fontFamily="Arial" fontSize="13" fontStyle="1" as="style" />
+    </Cell>
+    <Cell id="thought" value="Think aloud" edge="1" parent="1">
+      <Geometry relative="1" _y="12" as="geometry">
+        <Point _x="106" _y="69" as="sourcePoint" />
+        <Point _x="404" _y="69" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#397454" strokeWidth="1.6" dashed="0" endArrow="open" fontColor="#24384A" fontFamily="Arial" fontSize="15" as="style" />
+    </Cell>
+    <Cell id="entry" value="Dictate final wording" edge="1" parent="1">
+      <Geometry relative="1" _y="12" as="geometry">
+        <Point _x="106" _y="226" as="sourcePoint" />
+        <Point _x="404" _y="226" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#397454" strokeWidth="1.6" dashed="0" endArrow="open" fontColor="#24384A" fontFamily="Arial" fontSize="15" as="style" />
+    </Cell>
+    <Cell id="suggestion" value="Suggest wording" edge="1" parent="1">
+      <Geometry relative="1" _y="-12" as="geometry">
+        <Point _x="404" _y="131" as="sourcePoint" />
+        <Point _x="106" _y="131" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#557995" strokeWidth="1.6" dashed="0" endArrow="open" fontColor="#24384A" fontFamily="Arial" fontSize="15" as="style" />
+    </Cell>
+    <Cell id="revision" value="Refine aloud" edge="1" parent="1">
+      <Geometry relative="1" _y="12" as="geometry">
+        <Point _x="106" _y="174" as="sourcePoint" />
+        <Point _x="404" _y="174" as="targetPoint" />
+      </Geometry>
+      <Object strokeColor="#397454" strokeWidth="1.6" dashed="0" endArrow="open" fontColor="#24384A" fontFamily="Arial" fontSize="15" as="style" />
+    </Cell>
+  </root>
+</GraphDataModel>

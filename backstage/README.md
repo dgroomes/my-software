@@ -30,6 +30,8 @@ In the index one-liner copy, preserve markdown emphasis and links. For directori
 
 This section is for LLM-based agentic implementors.
 
+At the start of each session, read `backstage/quick-words.md`.
+
 You will mostly get direction and instructions from other sources, like global instructions, global agent skills, enabled MCP servers, or just by reading the regular `README.md` files version controlled in this repository.
 
 In fact, when it comes to finding and producing agent instructions: I have one guiding principle: *Reduce, Reuse and Recycle*. I want you to:

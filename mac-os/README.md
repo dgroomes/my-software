@@ -10,7 +10,12 @@ accurate and useful. Not all items need to be expressed in an order, but many of
 top-down approach is a good thing. It's not perfect. Some of the order is wrong especially with regard to bootstrapping
 to a working Nushell environment, but it's great enough.
 
-1. Configure macOS system settings
+<!--
+These steps are meant to be followed in order, but I express them in an unordered list (hyphens) to reduce the diff. I've
+tried using the "1." syntax but IntelliJ keeps trying to explicitly renumber the list when I do that.
+-->
+
+- Configure macOS system settings
     - `System Settings > Keyboard > Keyboard Shortcuts... > Modifier Keys` and configure "Caps Lock key" to perform "Control"
     - `System Settings > Keyboard > Keyboard Shortcuts... > Function Keys` and toggle on "Use F1, F2, etc. keys as standard function keys"
     - `System Settings > Keyboard > Press (globe) key to...` change to `Do nothing` so that it doesn't annoyingly bring
@@ -20,11 +25,11 @@ to a working Nushell environment, but it's great enough.
     - `System Settings > Control Center > Clock Options > Display the time with seconds`
     - `System Settings > Control Center > Battery > Show percentage`
     - `System Settings > General > AirDrop & Handoff` and turn `AirPlay Receiver` off because [it uses port 500](https://developer.apple.com/forums/thread/682332).
-2. Install Xcode from the app store
+- Install Xcode from the app store
     - Agree to the license (try to execute `git` in the terminal and it will prompt you to read the license and agree to it)
     - Run the Command Line Tools (CLT) because this is at least needed for Homebrew and imagine other stuff. Run the following command.
     - `xcode-select --install`
-3. Install Raycast <https://www.raycast.com> and configure it.
+- Install Raycast <https://www.raycast.com> and configure it.
     - During the getting started flow, enable the window management extension.
     - Enable [Cmd + Space to launch Raycast](https://manual.raycast.com/hotkey) instead of the Spotlight launcher by following the next steps.
     - `System Settings > Keyboard > Keyboard Shortcuts... > Spotlight` and uncheck `Show Spotlight search` and `Show Finder search window`
@@ -40,25 +45,25 @@ to a working Nushell environment, but it's great enough.
         - "Left Half": `Ctrl + [`
         - "Right Half": `Ctrl + ]`
         - "Maximize": `Ctrl + \`
-4. Clone this repository
+- Clone this repository
     - First make the "repos" directory with `mkdir -p ~/repos/personal`
     - `cd ~/repos/personal && git clone https://github.com/dgroomes/my-software.git`
     - Finally, move to this directory because many of the later setup steps assume you are in this directory because they use relatives paths: `cd my-software`
-5. Install Ghostty <https://ghostty.org>. Configure it with my configuration:
+- Install Ghostty <https://ghostty.org>. Configure it with my configuration:
     - ```shell
       mkdir -p ~/.config/ghostty/themes/
 
       cp ghostty/config ~/.config/ghostty/
       cp ghostty/my-theme ~/.config/ghostty/themes/
       ```
-6. Install Homebrew <https://brew.sh/>
+- Install Homebrew <https://brew.sh/>
     - Download and install it using the `.pkg` installer.
     - Install the shell completion into the right place. `bash-completion` has so much auto-discovery, and Homebrew is
       so all-in on Bash that you think you wouldn't need to do this, but you do. Use the following command.
     - ```shell
       mkdir -p ~/.local/share/bash-completion/completions && ln -s /opt/homebrew/completions/bash/brew ~/.local/share/bash-completion/completions/brew
       ```
-7. Install my own formulas
+- Install my own formulas
     - ```shell
       brew tap dgroomes/my-software "$PWD"
       brew install dgroomes/my-software/my-open-jdk@17
@@ -68,7 +73,7 @@ to a working Nushell environment, but it's great enough.
       brew install dgroomes/my-software/my-node@24
       brew install dgroomes/my-software/my-gradle
       ```
-8. Install Bash
+- Install Bash
     - macOS uses a years old version of Bash and will never update it because of licensing. We'll use Homebrew to install a modern version of Bash.
       First, initialize the Homebrew environment config with the following command (yes, this is awkward but the nature of bootstrapping systems is
       indeed awkward).
@@ -90,18 +95,18 @@ to a working Nushell environment, but it's great enough.
     - ```shell
       echo $BASH_VERSION
       ```
-9. Configure my custom Bash setup
+- Configure my custom Bash setup
    - Copy over the `.bash_profile` to the home directory with the following command.
    - ```shell
      cp bash/.bash_profile ~
      ```
    - Open a new Bash session and enjoy the custom environment variables, etc.
-10. Install 'bash-completion'.
+- Install 'bash-completion'.
      - ```shell
        brew install bash-completion@2
        ```
      - See additional information in `bash/README.md`.
-11. Install Nushell, configure it and make it the default shell
+- Install Nushell, configure it and make it the default shell
      - WARNING: There is a bootstrapping problem. You need to skip ahead and install Rust and Rust-based tools. I don't
        want to re-arrange that right now because the change is getting unwieldy due to other updates. 
      - ```nushell
@@ -129,7 +134,7 @@ to a working Nushell environment, but it's great enough.
      - ```nushell
        do install-nutest
        ```
-12. Install [Atuin](https://github.com/atuinsh/atuin)
+- Install [Atuin](https://github.com/atuinsh/atuin)
      - Install Atuin and copy over my config with the following commands.
      - ```shell
        brew install atuin
@@ -137,7 +142,7 @@ to a working Nushell environment, but it's great enough.
      - ```shell
        cp atuin/config.toml ~/.config/atuin/config.toml
        ```
-13. Install JetBrains Toolbox <https://www.jetbrains.com/toolbox-app/>
+- Install JetBrains Toolbox <https://www.jetbrains.com/toolbox-app/>
     - Open Toolbox
     - Log in to your JetBrains account
     - Install Intellij Ultimate
@@ -152,15 +157,15 @@ to a working Nushell environment, but it's great enough.
       that I don't need many third-party ones).
     - In macOS settings, disable the "Cmd + Shift + A" system keyboard shortcut so it does not conflict with the
       "Find Action" Intellij keyboard shortcut. See instructions at <https://intellij-support.jetbrains.com/hc/en-us/articles/360005137400-Cmd-Shift-A-hotkey-opens-Terminal-with-apropos-search-instead-of-the-Find-Action-dialog>
-14. Install `jq`
+- Install `jq`
      - ```shell
        brew install jq
        ```
-15. Install `kcat`
+- Install `kcat`
      - ```shell
        brew install kcat
        ```
-16. Install Python core components
+- Install Python core components
      - There are multiple ways to install Python. Using the official installer is a perfectly valid approach. I'm already
        invested in Homebrew, and it's a good choice for me. Use the following command.
      - ```shell
@@ -186,7 +191,7 @@ to a working Nushell environment, but it's great enough.
      - ```nushell
        pipx install poetry
        ```
-17. Install Starship <https://github.com/starship/starship>
+- Install Starship <https://github.com/starship/starship>
      - > The minimal, blazing-fast, and infinitely customizable prompt for any shell!
      - ```shell
        brew install starship
@@ -196,12 +201,12 @@ to a working Nushell environment, but it's great enough.
      - ```shell
        mkdir -p ~/.config && cp starship/starship.toml ~/.config
        ```
-18. Install Bash completions for `pip`
+- Install Bash completions for `pip`
      - ```shell
        pip3 completion --bash > ~/.local/share/bash-completion/completions/pip3
        ```
      - Note: I haven't vetted this in 2023.
-19. Install latest `git` and configure it
+- Install latest `git` and configure it
      - ```shell
        brew install git
        ```
@@ -260,10 +265,10 @@ to a working Nushell environment, but it's great enough.
            shared, it's convenient for everyone else if the exclusions are version-controlled in the project-specific
            gitignore file. 2) Projects are diverse and unpredictable. There might be a project that wants to version-control
            the `build/` or `out/` directories, and for good reason. For me, the `.DS_Store` exclusion is a very safe bet. 
-20. Install Docker Desktop <https://docs.docker.com/desktop/install/mac-install/>
+- Install Docker Desktop <https://docs.docker.com/desktop/install/mac-install/>
      - Disable phone-home telemetry
      - Configure Docker to use fewer resources. Consider only 2-3 cores and 6GB (but it depends on the need and constraints).
-21. Install Karabiner-Elements <https://github.com/pqrs-org/Karabiner-Elements> from source (or Homebrew) and configure it with.
+- Install Karabiner-Elements <https://github.com/pqrs-org/Karabiner-Elements> from source (or Homebrew) and configure it with.
      - First, we must configure Xcode command line tools correctly. Follow these instructions <https://stackoverflow.com/a/61725799>
      - Then, install `xcodegen` from source <https://github.com/yonaskolb/XcodeGen>. Clone XcodeGen with the following command.
      - ```shell
@@ -286,25 +291,25 @@ to a working Nushell environment, but it's great enough.
        ```
      - Install from the `.dmg` file that was just created in the root of the project. E.g. `Karabiner-Elements-14.12.1.dmg`.
      - Then, configure it by following the instructions in `karabiner/README.md`.
-22. Install Go <https://golang.org/dl/>
+- Install Go <https://golang.org/dl/>
      - Note: Consider installing manually or using something like Homebrew. There are pros and cons to each approach.
        To install using Homebrew, use the following command.
      - ```shell
        brew install go
        ```
-23. Install Postgres
+- Install Postgres
      - ```nushell
        brew install postgresql@17
        ```
-24. Install `gh` https://github.com/cli/cli
-     1. ```shell
-        brew install gh
-        ```
-     2. Use it for the first time and log in.
-25. Install Rust
-     1. Install `rustup` using the instructions in the official [rust-lang site](https://www.rust-lang.org/tools/install)
+- Install `gh` https://github.com/cli/cli
+     - ```shell
+       brew install gh
+       ```
+     - Use it for the first time and log in.
+- Install Rust
+     - Install `rustup` using the instructions in the official [rust-lang site](https://www.rust-lang.org/tools/install)
      and **do not** allow it to modify the `PATH`.
-26. Install [zoxide](https://github.com/ajeetdsouza/zoxide)
+- Install [zoxide](https://github.com/ajeetdsouza/zoxide)
      - Note: There is a nascent but rich ecosystem of Rust-based command-line tools. Many of them are substitutes for traditional
        commands like `ls`, `du`, and `cat` but they bring a bevy of extra features. Best of all, they are fast. Keep track
        of this "re-implemented in Rust" trend and follow this great article [*Rewritten in Rust: Modern Alternatives of Command-Line Tools*](https://zaiste.net/posts/shell-commands-rust/)
@@ -313,20 +318,18 @@ to a working Nushell environment, but it's great enough.
      - ```nushell
        cargo install zoxide --locked
        ```
-27. Install [CleanShot](https://cleanshot.com/)
+- Install [CleanShot](https://cleanshot.com/)
     - Enter the license key
     - Go through the configuration steps in the prompt.
-28. Install Sublime text
-    - Set `"color_scheme": "auto"` in the settings JSON file.
-29. Configure Safari settings
+- Configure Safari settings
     - Follow this [StackExchange answer](https://apple.stackexchange.com/a/214748) to change the behavior of `Cmd + W`
       so that it doesn't close the whole window when only pinned tabs are left.
     - `System Settings > Keyboard > Keyboard Shortcuts... > App Shortcuts`
     - Add a shortcut for "Safari", for menu item "Close Tab", shortcut `Cmd + W`.
-30. Install Go-based tools in `go/`
-31. Install Java-based tools in `java/`
-32. Install Python-based tools in `python/`
-33. Clone all my repos
+- Install Go-based tools in `go/`
+- Install Java-based tools in `java/`
+- Install Python-based tools in `python/`
+- Clone all my repos
     - Clone my `dgroomes/dgroomes` repository and use the Python script to get a JSON representation of all my repos.
       Then, use a command like the following to clone all of them.
     - ```nushell
@@ -335,16 +338,16 @@ to a working Nushell environment, but it's great enough.
         open ~/repos/personal/dgroomes/repos.json | where ($it.archived == false and not ($it.name | path exists)) | each { |repo| git clone $repo.clone_url }
       }
       ```
-34. Install [dust](https://github.com/bootandy/dust)
+- Install [dust](https://github.com/bootandy/dust)
     - ```nushell
       brew install dust
       ```
-35. Configure Gradle's ["custom toolchain locations"](https://docs.gradle.org/current/userguide/toolchains.html#sec:custom_loc)
+- Configure Gradle's ["custom toolchain locations"](https://docs.gradle.org/current/userguide/toolchains.html#sec:custom_loc)
     - Create the `~/.gradle/gradle.properties` file and add the following line
     - ```text
       org.gradle.java.installations.fromEnv=JAVA_11_HOME,JAVA_17_HOME,JAVA_21_HOME
       ```
-36. Setup Bash completion for Git
+- Setup Bash completion for Git
     - There is a special case for supporting Bash completion of the `git` command. Annoyingly, git is the only
       Homebrew-installed package that I use which distributes its Bash completion script in an incompatible naming
       scheme. It uses the name `git-completion.bash`. It needs to be either `git` (my preference and the norm) or
@@ -355,9 +358,9 @@ to a working Nushell environment, but it's great enough.
       mkdir ~/.local/share/bash-completion/completions
       ln -sf /opt/homebrew/etc/bash_completion.d/git-completion.bash ~/.local/share/bash-completion/completions/git 
       ```
-37. Install uv
+- Install uv
     - TODO
-38. Install [`mc`, the Minio CLI](https://github.com/minio/mc)
+- Install [`mc`, the Minio CLI](https://github.com/minio/mc)
     - ```nushell
       brew install minio/stable/mc
       ```
@@ -369,38 +372,38 @@ to a working Nushell environment, but it's great enough.
     - ```nushell
       "complete -C /opt/homebrew/bin/mc mc" | save ~/.local/share/bash-completion/completions/mc
       ```
-39. Hide noisy login message when starting a shell session:
+- Hide noisy login message when starting a shell session:
     - ```shell
       touch ~/.hushlogin
       ```
-40. Set up `.npmrc` file
+- Set up `.npmrc` file
     - ```nushell
       mkdir ~/.local/npm/lib
       npm config set prefix ~/.local/npm
       ```
-41. Activate the `do.nu` script
+- Activate the `do.nu` script
     - ```nushell
       overlay use --prefix do.nu
       ```
     - Note: I'm finally to the point of scripting out the setup. Ideally this step should come earlier in the process,
       but bootstrapping matters. Over time, push this earlier and incorporate more of the steps into the `do.nu` script
-42. Install the shared LLM agent rules and the startup instructions for Codex, Claude, and Copilot.
+- Install the shared LLM agent rules and the startup instructions for Codex, Claude, and Copilot.
     - ```nushell
       do llm-agent-setup global-rules install
       do llm-agent-setup start-here install codex
       do llm-agent-setup start-here install claude
       do llm-agent-setup start-here install copilot
       ```
-43. Install LLM prompts
+- Install LLM prompts
     - ```nushell
       do llm-agent-setup prompts install
       ```
-44. Install DevPod
+- Install DevPod
     - I used Homebrew although they don't advertise that for some reason. Also, generate the Bash completion scripts with the following command.
     - ```nushell
       devpod completion bash | save ~/.local/share/bash-completion/completions/devpod
       ```
-45. Install [rip2](https://github.com/MilesCranmer/rip2)
+- Install [rip2](https://github.com/MilesCranmer/rip2)
     - rip2 is a fork of <https://github.com/nivekuil/rip> and is "A safe and ergonomic alternative to rm". Install it
       with the following command.
     - ```nushell
@@ -410,11 +413,11 @@ to a working Nushell environment, but it's great enough.
     - ```nushell
       rip completions nushell | save ([$nu.default-config-dir vendor/autoload/rip2-completions.nu] | path join)
       ```
-46. Install [Tart](https://github.com/cirruslabs/tart)
+- Install [Tart](https://github.com/cirruslabs/tart)
     - ```nushell
       brew install cirruslabs/cli/tart
       ```
-47. Install [Zowe CLI](https://docs.zowe.org/stable/user-guide/cli-installcli/)
+- Install [Zowe CLI](https://docs.zowe.org/stable/user-guide/cli-installcli/)
     - ```nushell
       npm install --global @zowe/cli@zowe-v3-lts
       ```
