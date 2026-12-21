@@ -24,7 +24,6 @@ $env.PATH = $env.PATH | prepend ([
     /opt/homebrew/bin
     /opt/homebrew/sbin
     `~/Library/Application Support/JetBrains/Toolbox/scripts`
-    `/Applications/Sublime Text.app/Contents/SharedSupport/bin`
     ~/.cargo/bin
     ~/.docker/bin
     ~/go/bin
@@ -69,8 +68,6 @@ use nutest *
 # I'm not going to dig into this further. I just vaguely know about /etc/paths and /etc/paths.d and today I learned
 # or maybe re-learned about /etc/profile and /etc/bashrc.
 $env.PATH = ($env.PATH | append "/usr/local/bin")
-
-$env.config.buffer_editor = "subl"
 
 export alias clc = cp-last-cmd
 export alias ll = ls -l
@@ -190,7 +187,25 @@ $env.config.history = {
     isolation: true # only available with sqlite file_format. true enables history isolation, false disables it. true will allow the history to be isolated to the current session using up/down arrows. false will allow the history to be shared across all sessions.
 }
 
-$env.config.buffer_editor = "vim" # command that will be used to edit the current line buffer with ctrl+o, if unset fallback to $env.EDITOR and $env.VISUAL
+# My general purpose editor is IntelliJ. It works perfectly well with programs, like git, that integrate to an editor
+# by dispatching to whatever is defined in the conventional "EDITOR" environment variable.
+#
+# I've visited the "what do I use as a 'fast editor'?" question many times over the years. I really admire how laser
+# fast Sublime Text opens. I like vim just fine and I have my favorite muscle memory on commands like "ciw" (change inner
+# word) and then "s" (for "squash"), "enter", and then "j" and "." to quickly set a bunch of commits to squash during a Git
+# interactive rebase. I've used VS Code and Cursor as my "light weight" editor (not light weight at all). But right now,
+# on fast Apple Silicon machines and the general excellent performance of IntelliJ, I want to just consolidate on
+# IntelliJ.
+#
+# IntelliJ is *not* a true light weight editor like Sublime or vim. JetBrain's experimented with Fleet, and LightEdit
+# mode in IntelliJ, but those things are both history. IntelliJ has landed on a pretty pedestrian solution for this now:
+# when a file is opened in IntelliJ from the file manager, or via the commandline, IntelliJ opens the file in an existing
+# IntelliJ window (if present) or it just opens IntelliJ on its Home screen. Works great.
+#
+$env.EDITOR = "idea --wait"
+# Apparently Nushell fails to use "EDITOR" in the single-string forma above, for usecases like Ctrl+O. Instead, we can
+# set it as an array in the $env.config.buffer_editor config.
+$env.config.buffer_editor = ["idea", "--wait"]
 
 # Consider replacing some of the color config with just the default foreground color (black). I don't need colors on
 # everything, that's noise and also maintenance.
