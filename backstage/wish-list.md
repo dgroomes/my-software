@@ -4,6 +4,20 @@ General clean-ups, TODOs and things I wish to implement for this project:
 
 - [ ] Consider restoring (at `b3154dde` and before) the shortcuts I had defined for `navi` (but no need to use `navi`). There was some good knowledge there, but I never wound
   up using `navi`.
+- [ ] IN PROGRESS Build a workflow for reviewing and cleaning up my Git branches. I micromanage the heck out of my diffs. That's always
+  worked great, and it's even more important in the age of AI. I haven't given my Git branches the same attention, and
+  AI-driven experiments are making them pile up faster than ever.
+  I want an agent skill that explains the cleanup cases for local branches, branches on GitHub, and remote-tracking refs,
+  plus small Nushell helpers that show branch age and status. I want to go through the list myself and decide what to keep,
+  pick back up, or delete.
+   - DONE Worked through [archiving an experiment](../llm-agent/skills/git-branch-cleanup/SKILL.md#worked-example-archive-an-experiment)
+     with Claude Code.
+   - DONE Identified an [already archived experiment](../llm-agent/skills/git-branch-cleanup/SKILL.md#worked-example-clean-up-an-already-archived-experiment)
+     during branch cleanup.
+   - IN PROGRESS Build up the [Git branch cleanup skill](../llm-agent/skills/git-branch-cleanup/SKILL.md) by trying it on
+     `my-software` on my Mac and on GitHub. Next up is `dev-box-2`.
+   - Start a fresh agent session in `my-software` and ask for help with branch cleanup. Check whether it discovers and
+     follows the skill on its own without being told which skill to use.
 - [ ] Consider restoring (at `b3154dde` and before) my usage of markdownlint. I still like it, but I just never got used to using it.
   learn them better. I think I should pare down the larger one-liners.
 - [ ] Consider restoring (at `b3154dde` and before) my Postgres-related Bash functions. These were hard fought and useful. Maybe reimplement in

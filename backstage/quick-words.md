@@ -39,3 +39,4 @@ should not be read eagerly, but instead can be referenced when I want to challen
 ## Quick Words
 
 1. When iterating on config changes (e.g. `config.nu`), the agent must not actually run the code or replace my system config. The whole point is that I apply the config following my intentional sequencing and details in `mac-os/README.md`.
+2. I love IntelliJ for viewing Git content, especially the content diff (the "Changes Between" and "Git Log" features).
