@@ -45,13 +45,14 @@ Follow these instructions to review one branch and decide what to do with it.
      git log --oneline MERGE_BASE..BRANCH
      git diff --name-status BASE...BRANCH
      ```
-   - Open the review in IntelliJ (only in ChatGPT Desktop with Computer Use).
-     - In Git Log, select the merge base and the branch tip, then choose **Compare Versions** to open
-       **Changes Between**.
-     - Clear the hash search. In Git Log, use **Branch → Select…** to set the range to `MERGE_BASE..BRANCH`.
-       Check that Git Log shows every commit in that range and leave it visible.
-     - Check that the **Changes Between** sidebar lists the same files as Git. Open a diff from that sidebar for
-       me to review.
+   - (Only if using ChatGPT Desktop with Computer Use) Open the review in IntelliJ if there are commits to review.
+     - In **Git Log**, clear any branch filter with **Forward Delete** in the **Branch** menu. Paste the merge-base
+       and tip hashes into **Text or hash**, separated by a space, and press **Return**.
+     - Click a result and select both commits (**⌘A**). With focus in Git Log, open **Find Action** (**⌘⇧A**) and run
+       **Compare Versions**.
+     - Clear the hash search and press **Return**. Set **Branch → Select…** to `MERGE_BASE..BRANCH` with **⌘Return**.
+     - Match the **Git Log** commits and **Changes Between** files against Git. Open a visible file diff from
+       **Changes Between** and leave both views open.
    - In other sessions, show me the same commit range and diff using Git.
 2. Check the upstream.
    - If there's a remote upstream, check for the branch on the remote and its tracking ref locally.
