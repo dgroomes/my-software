@@ -10,11 +10,11 @@ General clean-ups, TODOs and things I wish to implement for this project:
   I want an agent skill that explains the cleanup cases for local branches, branches on GitHub, and remote-tracking refs,
   plus small Nushell helpers that show branch age and status. I want to go through the list myself and decide what to keep,
   pick back up, or delete.
-   - DONE Worked through [archiving an experiment](../llm-agent/skills/git-branch-cleanup/SKILL.md#worked-example-archive-an-experiment)
+   - DONE Worked through [archiving an experiment](../llm-agent/skills/git-housekeeping/SKILL.md#worked-example-archive-an-experiment)
      with Claude Code.
-   - DONE Identified an [already archived experiment](../llm-agent/skills/git-branch-cleanup/SKILL.md#worked-example-clean-up-an-already-archived-experiment)
+   - DONE Identified an [already archived experiment](../llm-agent/skills/git-housekeeping/SKILL.md#worked-example-clean-up-an-already-archived-experiment)
      during branch cleanup.
-   - IN PROGRESS Build up the [Git branch cleanup skill](../llm-agent/skills/git-branch-cleanup/SKILL.md) by trying it on
+   - IN PROGRESS Build up the [Git Housekeeping skill](../llm-agent/skills/git-housekeeping/SKILL.md) by trying it on
      `my-software` on my Mac and on GitHub. Next up is `dev-box-2`.
    - Start a fresh agent session in `my-software` and ask for help with branch cleanup. Check whether it discovers and
      follows the skill on its own without being told which skill to use.

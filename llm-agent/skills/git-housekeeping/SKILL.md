@@ -1,17 +1,17 @@
 ---
-name: git-branch-cleanup
-description: Help me clean up the mess of local Git branches I've accumulated. Review one branch at a time so I can decide which experiments to keep, resume, or delete.
+name: git-housekeeping
+description: Git housekeeping for old branches and stale remote-tracking refs. Review what to keep, pick back up, or delete.
 ---
 
-# Git Branch Cleanup
+# Git Housekeeping
 
-Help me clean up the mess of local Git branches I've accumulated.
+Help me clean up the Git refs I've accumulated.
 
 
 ## Overview
 
-I've let my local Git branches pile up. Help me clean up the mess one branch at a time. Show me the diff for
-each branch so I can decide whether to keep it, pick it back up, or delete it.
+I'm starting with the local branches I've let pile up. Show me the diff one branch at a time so I can decide
+whether to keep it, pick it back up, or delete it.
 
 This is a work in progress. I'm building it with an agent by reviewing branches in `my-software` and adding the checks
 that help. I want to be able to pick it up again in this repo or another one.
@@ -36,21 +36,23 @@ Follow these instructions to review the repository's local branches.
 
 Follow these instructions to review one branch and decide what to do with it.
 
-1. Set up the branch review in IntelliJ.
+1. Set up the branch review.
    - Tell me when the branch tip was committed and which upstream, if any, it tracks.
-   - Find the merge base with the integration branch, usually `main`. Use that commit and the branch tip for
-     both views. Get the commit list and changed files from Git.
+   - Find the merge base with the integration branch, usually `main`. Get the commit list and changed files from
+     Git and tell me both counts.
    - ```shell
      git merge-base BASE BRANCH
      git log --oneline MERGE_BASE..BRANCH
      git diff --name-status BASE...BRANCH
      ```
-   - In Git Log, select the merge base and the branch tip, then choose **Compare Versions** to open
-     **Changes Between**.
-   - Clear the hash search. In Git Log, use **Branch → Select…** to set the range to `MERGE_BASE..BRANCH`.
-     Check that Git Log shows every commit in that range and leave it visible.
-   - Check that the **Changes Between** sidebar lists the same files as Git. Open a diff from that sidebar for
-     me to review and tell me the commit and file counts.
+   - Open the review in IntelliJ (only in ChatGPT Desktop with Computer Use).
+     - In Git Log, select the merge base and the branch tip, then choose **Compare Versions** to open
+       **Changes Between**.
+     - Clear the hash search. In Git Log, use **Branch → Select…** to set the range to `MERGE_BASE..BRANCH`.
+       Check that Git Log shows every commit in that range and leave it visible.
+     - Check that the **Changes Between** sidebar lists the same files as Git. Open a diff from that sidebar for
+       me to review.
+   - In other sessions, show me the same commit range and diff using Git.
 2. Check the upstream.
    - If there's a remote upstream, check for the branch on the remote and its tracking ref locally.
    - ```shell

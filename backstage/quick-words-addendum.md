@@ -43,4 +43,4 @@ Follow these steps to turn a dictated note into a rule David can review in Intel
    he wants to remember. It's the feature he values most for reviewing a combined diff across commits.
 
    For a branch review, keep the full commit range open in Git Log so he can explore the commits. Open the combined
-   file diff for that same range in Changes Between. See the [branch review instructions](../llm-agent/skills/git-branch-cleanup/SKILL.md#instructions-review-one-branch).
+   file diff for that same range in Changes Between. See the [branch review instructions](../llm-agent/skills/git-housekeeping/SKILL.md#instructions-review-one-branch).
