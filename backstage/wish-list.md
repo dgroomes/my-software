@@ -6,6 +6,8 @@ General clean-ups, TODOs and things I wish to implement for this project:
   up using `navi`.
 - [ ] Review and clean up branches on GitHub that have no local branch. Start with the OpenCode experiment on `for-cursor`:
   `vendor/opencode-upstream-c909`, `cursor/opencode-nushell-support-c909`, and `cursor/sdr-opencode-nushell-c909`.
+- [ ] Remove SA-IS from `my-software`. I had fun digging into the algorithm and trying out a TCK across implementations.
+  I don't have a use case for it anymore.
 - [ ] Revisit the [`dev-box-2` branch](https://github.com/dgroomes/my-software/tree/dev-box-2). The README has good framing
   and direction for Dev Box, and there are notes on diff-driven development and LLM self-policing. Git housekeeping
   brought this branch back to my attention, and I want to keep it around so I can pick it back up later.

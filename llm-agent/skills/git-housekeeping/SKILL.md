@@ -37,10 +37,12 @@ Follow these instructions to review the repository's local branches.
 Follow these instructions to review one branch and decide what to do with it.
 
 1. Set up the branch review.
-   - Tell me when the branch tip was committed and which upstream, if any, it tracks.
-   - Find the merge base with the integration branch, usually `main`. Get the commit list and changed files from
-     Git and tell me both counts.
+   - Record the tip date. Find the merge base with the integration branch, usually `main`, and get the commit list
+     and changed files from Git.
+   - Check whether the tip is in the integration branch's history. If the histories differ, report any independently
+     verified match for the branch's final changes there. See [Verify Content Already on Main](#worked-example-verify-content-already-on-main).
    - ```shell
+     git merge-base --is-ancestor BRANCH BASE
      git merge-base BASE BRANCH
      git log --oneline MERGE_BASE..BRANCH
      git diff --name-status BASE...BRANCH
@@ -55,21 +57,21 @@ Follow these instructions to review one branch and decide what to do with it.
        **Changes Between** and leave both views open.
    - In other sessions, show me the same commit range and diff using Git.
 2. Check the upstream.
-   - If there's a remote upstream, check for the branch on the remote and its tracking ref locally.
+   - If there's a remote upstream, get its URL and compare the local tip with the live upstream. Use the tracking ref
+     for the comparison if it matches the live tip. `rev-list` reports behind first, then ahead.
    - ```shell
+     git remote get-url REMOTE
      git ls-remote --exit-code --heads REMOTE refs/heads/REMOTE_BRANCH
      git show-ref --verify TRACKING_REF
+     git rev-list --left-right --count UPSTREAM_TIP...BRANCH
      ```
-   - Exit status `2` from `git ls-remote` means the remote branch is gone. If the check fails for any other
-     reason, the branch's status is unknown.
-   - If the remote branch is gone, I might be done with the experiment. If its tracking ref is still here,
-     tell me whether my local branch has any commits beyond that stale ref.
-3. Check for an archived pull request.
-   - In a GitHub repo, check branches with commits outside the integration branch when the upstream is gone
-     or there's no upstream configured. Search by the old remote branch name if known, otherwise by the local name.
-     Use the same GitHub repository for the PR lookup and the ref check.
+   - Exit status `2` from `git ls-remote` means the remote branch is gone. Other failures leave its status unknown.
+     Label any comparison based on a stale or unverified tracking ref.
+3. Check pull request history.
+   - Search all PR states on GitHub, even when the upstream still exists. Use the current or former upstream branch
+     name and repository when known. Otherwise use the local branch name in the integration repository.
    - ```shell
-     gh pr list --repo OWNER/REPO --state all --head HEAD_BRANCH --json number,state,headRefOid,url
+     gh pr list --repo OWNER/REPO --state all --head HEAD_BRANCH --json title,number,state,isDraft,headRefOid,url
      git rev-parse --verify refs/heads/BRANCH
      ```
    - Compare each PR's `headRefOid` with the full local commit ID. If a closed, unmerged PR matches exactly,
@@ -77,7 +79,9 @@ Follow these instructions to review one branch and decide what to do with it.
    - ```shell
      git ls-remote --refs REMOTE refs/pull/NUMBER/head
      ```
-4. Ask me what to do with the branch.
+4. Show the branch facts, give a recommendation, and ask what to do.
+   - Use [one written block](#worked-example-verify-content-already-on-main) with exact Git names. Label the
+     upstream live, gone, or unknown.
    - Once I've seen the full diff, ask whether to keep the branch, pick it back up, or delete it.
    - If the tracking ref is stale, ask whether to remove just that ref or delete my local branch too.
    - Get my approval for each ref you delete.
@@ -189,6 +193,48 @@ cleaning up my local copy, I want to know if the PR still has the exact commit I
        refs/remotes/origin/cursor/fuzzy-finder-rust-ratatui-2535
      git ls-remote --refs origin refs/pull/6/head
      ```
+
+
+## Worked Example: Verify Content Already on Main
+
+The integration branch can contain a branch's changes under different commit IDs, as after a squash merge or
+when the changes are reapplied. Check what landed. If there's nothing else to preserve, delete the original branch
+once approved. Preserve any remaining changes or separate commit history you want to keep before deleting it.
+
+1. Trace the SA-IS plan's history.
+   - The ancestry check returned `1`. We followed the new plan's file history on `main` and found
+     [Refocus plan around SA-IS](https://github.com/dgroomes/my-software/commit/bb26a4693c5468a2b272ca59c7d6fbc78d8ffec9).
+     It shared a parent with the first branch commit.
+   - ```shell
+     branch=cursor/deduplicator-use-case-home-a991
+     git merge-base --is-ancestor "$branch" main
+     git diff --name-status "main...$branch"
+     git log --oneline main -- backstage/sa-is-plan.md
+     ```
+2. Compare all three paths from the branch diff.
+   - The diff against `bb26a4693` was empty. Both snapshots had removed the old plan and the two remaining
+     files were identical. Later edits on `main` only changed Markdown list markers in those files.
+   - ```shell
+     git diff --exit-code bb26a4693 "$branch" -- \
+       backstage/deduplicator-plan.md backstage/sa-is-plan.md java/deduplicator/README.md
+     ```
+3. Review the branch facts and recommendation.
+
+   > - **Local branch** `cursor/deduplicator-use-case-home-a991`
+   > - **Local tip** `6c2111880`, April 11, 2026
+   > - **Changes since the merge base with `main` (`cfa2bd14a`)** 8 commits, 3 paths changed
+   > - **Upstream** `for-cursor/cursor/deduplicator-use-case-home-a991` (live at `d0bd72d1e`)
+   > - **Remote URL** `https://github.com/dgroomes/my-software-for-cursor.git` (redirects to a private repository)
+   > - **Ahead/behind** 1 ahead, 0 behind
+   > - **Pull request** [Refocus the roadmap around SA-IS](https://github.com/OWNER/REPO/pull/NUMBER)
+   >   (open draft at the upstream tip, one commit behind the local branch)
+   > - **On main** `bb26a4693` matches the local tip on all three paths. The eight commits are outside `main`.
+   >
+   > The final content is already on `main`. I recommend closing the draft with a link to `bb26a4693`, verifying
+   > the archive, then deleting both branches. The draft won't preserve `6c2111880` as a separate commit.
+   > Should we go ahead or keep that commit?
+
+We left both branches and the draft PR untouched.
 
 
 ## Worked Example Gone Wrong
